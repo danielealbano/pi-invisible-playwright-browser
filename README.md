@@ -11,18 +11,28 @@ Screenshots are saved as PNG files and returned as absolute paths, while oversiz
 
 ## Setup
 
-The Python environment of the server has to be installed before the first tool call, and the first three commands below take care of it by creating a virtual environment under `server/.venv`, installing the server with its requirements and fetching the engine binary.
-The virtual environment needs Python 3.14 or newer, while the last two commands need Node 22 or newer for the TypeScript tooling and pi itself to install the extension as a local package.
+Installing the package runs the server bootstrap script through npm's `postinstall` hook: it finds a Python 3.14 or newer interpreter, creates the virtual environment under `server/.venv`, installs the server with its requirements and fetches the engine binary.
+The bootstrap needs Python 3.14 or newer, while the TypeScript tooling and pi itself need Node 22 or newer.
+
+```sh
+npm install
+pi install /path/to/pi-invisible-playwright-browser
+```
+
+From the npm registry:
+
+```sh
+pi install npm:pi-invisible-playwright-browser
+```
+
+The engine binary is fetched only once per machine into `~/.cache/invisible-playwright`, and the fetch has to be done up front since the server never downloads it by itself when it starts.
+Set `PI_INVISIBLE_PLAYWRIGHT_BROWSER_PYTHON` to select a specific Python interpreter, or `PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP=1` to skip the hook and set up the server manually with the commands below.
 
 ```sh
 python3 -m venv server/.venv
 server/.venv/bin/pip install -e "server[dev]"
 server/.venv/bin/invisible-playwright fetch
-npm install
-pi install /path/to/pi-invisible-playwright-browser
 ```
-
-The engine binary is fetched only once per machine into `~/.cache/invisible-playwright`, and the fetch has to be done up front since the server never downloads it by itself when it starts.
 
 ## Tools
 

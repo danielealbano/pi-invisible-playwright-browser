@@ -48,6 +48,8 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Install dependencies
+        env:
+          PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP: "1"
         run: npm ci
       - name: Lint and format
         run: npx biome check .
