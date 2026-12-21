@@ -15,9 +15,6 @@ permissions:
 jobs:
   python:
     runs-on: ubuntu-latest
-    env:
-      INVISIBLE_PLAYWRIGHT_CACHE_DIR: ${{ runner.temp }}/invisible-playwright-cache
-      INVISIBLE_PLAYWRIGHT_ENGINE_DIR: ${{ runner.temp }}/invisible-playwright-engine
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -36,6 +33,9 @@ jobs:
       - name: Typecheck
         run: server/.venv/bin/mypy --config-file server/pyproject.toml --strict server
       - name: Test
+        env:
+          INVISIBLE_PLAYWRIGHT_CACHE_DIR: ${{ runner.temp }}/invisible-playwright-cache
+          INVISIBLE_PLAYWRIGHT_ENGINE_DIR: ${{ runner.temp }}/invisible-playwright-engine
         run: server/.venv/bin/pytest server
 
   typescript:
