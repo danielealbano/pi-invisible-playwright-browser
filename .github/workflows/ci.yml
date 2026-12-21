@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      INVISIBLE_PLAYWRIGHT_CACHE_DIR: ${{ runner.temp }}/invisible-playwright-cache
+      INVISIBLE_PLAYWRIGHT_ENGINE_DIR: ${{ runner.temp }}/invisible-playwright-engine
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: server/pyproject.toml
+      - name: Install server
+        run: |
+          python3 -m venv server/.venv
+          server/.venv/bin/pip install -e "server[dev]"
+      - name: Lint and format
+        run: |
+          server/.venv/bin/ruff check server
+          server/.venv/bin/ruff format --check server
+      - name: Typecheck
+        run: server/.venv/bin/mypy --config-file server/pyproject.toml --strict server
+      - name: Test
+        run: server/.venv/bin/pytest server
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint and format
+        run: npx biome check .
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Test
+        run: node --test
