@@ -1,0 +1,10 @@
+server/.venv/
+.python-version
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pi/
+node_modules/
