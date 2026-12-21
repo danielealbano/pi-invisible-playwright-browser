@@ -1,6 +1,6 @@
 {
   "name": "pi-invisible-playwright-browser",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pi extension and per-project server driving invisible-playwright",
   "license": "Apache-2.0",
   "repository": {

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pi-invisible-playwright-browser-server"
-version = "1.0.0"
+version = "1.1.0"
 description = "Per-project browser control server for the pi-invisible-playwright-browser extension"
 requires-python = ">=3.14"
 dependencies = [
