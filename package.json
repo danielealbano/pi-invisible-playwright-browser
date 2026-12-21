@@ -1,11 +1,30 @@
 {
   "name": "pi-invisible-playwright-browser",
   "version": "1.0.0",
-  "private": true,
   "description": "Pi extension and per-project server driving invisible-playwright",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielealbano/pi-invisible-playwright-browser.git"
+  },
+  "homepage": "https://github.com/danielealbano/pi-invisible-playwright-browser#readme",
+  "bugs": {
+    "url": "https://github.com/danielealbano/pi-invisible-playwright-browser/issues"
+  },
   "type": "module",
   "keywords": [
     "pi-package"
+  ],
+  "files": [
+    "index.ts",
+    "src/*.ts",
+    "!src/*.test.ts",
+    "scripts/bootstrap-server.mjs",
+    "server/pyproject.toml",
+    "server/src/pi_invisible_playwright_browser/*.py",
+    "README.md",
+    "TOOLS.md",
+    "LICENSE.md"
   ],
   "pi": {
     "extensions": [
@@ -13,6 +32,8 @@
     ]
   },
   "scripts": {
+    "postinstall": "node scripts/bootstrap-server.mjs",
+    "bootstrap-server": "node scripts/bootstrap-server.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "test": "node --test"

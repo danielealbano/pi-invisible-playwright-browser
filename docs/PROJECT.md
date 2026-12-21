@@ -11,6 +11,17 @@ anti-detect Firefox browser (`invisible-playwright`) driven over a Unix socket.
 - **server** (`server/`, Python): a per-project asyncio server that owns one
   `InvisiblePlaywright` instance, the tabs, the reservations and the screenshot files.
 
+## Installation and bootstrap
+
+- Published to npm as `pi-invisible-playwright-browser` with the `pi-package` keyword;
+  installable with `pi install npm:pi-invisible-playwright-browser` or from a local checkout.
+- The npm `postinstall` hook runs `scripts/bootstrap-server.mjs`: it finds Python 3.14 or
+  newer (`PI_INVISIBLE_PLAYWRIGHT_BROWSER_PYTHON` overrides the interpreter), creates
+  `server/.venv` when missing, installs the server with `pip install -e server` and runs
+  `invisible-playwright fetch` to ensure the engine is available.
+- `PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP=1` skips the bootstrap for manual or CI
+  setups; the TypeScript CI job sets it on `npm ci`.
+
 ## Browser defaults
 
 - `headless=True` (hidden Xvfb display; Firefox itself still runs headed), no persistent

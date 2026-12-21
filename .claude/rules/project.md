@@ -27,10 +27,15 @@
   or Prettier.
 - Engine binary pre-fetched once per machine: `server/.venv/bin/invisible-playwright fetch`
   (shared cache `~/.cache/invisible-playwright`).
+- npm `postinstall` (`scripts/bootstrap-server.mjs`) bootstraps `server/.venv`, installs the
+  server and fetches the engine; `PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP=1` skips it
+  (used by the TypeScript CI job) and `PI_INVISIBLE_PLAYWRIGHT_BROWSER_PYTHON` overrides the
+  Python interpreter.
 
 ## Directories
 
 - `server/` — Python server package and its `.venv` (gitignored).
+- `scripts/bootstrap-server.mjs` — npm postinstall bootstrap for the Python server.
 - `docs/` — canonical documentation.
 - `<project>/<CONFIG_DIR_NAME>/pi-invisible-playwright-browser/` — per-project runtime data (socket,
   `.startup.lock`, log, `screenshots/`, `out/`); `CONFIG_DIR_NAME` defaults to `.pi`.

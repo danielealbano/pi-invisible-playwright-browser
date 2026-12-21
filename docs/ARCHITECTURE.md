@@ -21,7 +21,12 @@
 
 ### pi extension (TypeScript)
 
-- Auto-discovered as a pi package from this repository; installed in pi from the local path.
+- Auto-discovered as a pi package; published to npm with the `pi-package` keyword and
+  installable with `pi install npm:pi-invisible-playwright-browser` or from a local path.
+- npm `postinstall` runs `scripts/bootstrap-server.mjs`: it locates Python 3.14+, creates
+  `server/.venv` when needed, installs the Python server in editable mode and runs
+  `invisible-playwright fetch`. `PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP=1` disables
+  the hook for manual or CI setups; the TypeScript CI job sets it on `npm ci`.
 - Uses `ctx.cwd` and `CONFIG_DIR_NAME` to compute the per-project socket path; never hardcodes
   `.pi`.
 - Lazy server start on the first tool call: if the socket is not connectable (absent or

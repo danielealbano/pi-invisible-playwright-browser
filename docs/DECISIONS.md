@@ -20,8 +20,14 @@ check findings against this file before acting.
 ## Repository
 
 - Git repository at the project root, commits on `main`.
-- The repo root is the pi package (extension installed from the local path) and contains
-  `server/` with the Python project and its `.venv`.
+- The repo root is the pi package (published to npm with the `pi-package` keyword, also
+  installable from a local path) and contains `server/` with the Python project and its
+  `.venv`.
+- Package metadata declares Apache-2.0, the GitHub repository, and the runtime `files`
+  allowlist; the npm `postinstall` hook runs `scripts/bootstrap-server.mjs` to find Python
+  3.14+, create `server/.venv`, install the server and fetch the engine.
+- `PI_INVISIBLE_PLAYWRIGHT_BROWSER_SKIP_BOOTSTRAP=1` skips the bootstrap for manual/CI
+  setups; `PI_INVISIBLE_PLAYWRIGHT_BROWSER_PYTHON` overrides the Python interpreter.
 - `.gitignore` excludes `server/.venv/`, `.pi/` (including `.pi/memory`), `__pycache__/`,
   `*.pyc`.
 
